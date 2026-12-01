@@ -8,12 +8,22 @@ license: MIT
 
 This skill does four jobs. Most people want all four, in this order, but each one stands alone:
 
-1. **Scan**: run axe on the live or staging site at phone and desktop widths, plus a 320px reflow check.
-2. **Evaluate**: walk the person through the checks a robot can't do, and turn everything into a shareable HTML evaluation report.
+1. **Scan**: run axe on the live or staging site at phone and desktop widths, plus a 320px reflow check, then the scripted interaction checks (keyboard, focus, zoom, motion, media, forms).
+2. **Evaluate**: turn everything into a shareable HTML evaluation report, then walk the person through the checks only a human can do.
 3. **Statement**: write an honest accessibility statement from those findings.
 4. **Build**: put the statement page and a "report a problem" form on the site, in whatever builder it uses. For code projects, add the scan as a test that blocks a release.
 
 Ask what they want only if it isn't clear. "Check my site" means jobs 1 and 2. "I need an accessibility statement" still starts with job 1, because a statement written without evidence is a guess.
+
+## Three kinds of checks (tell the person this up front)
+
+| How | What it covers | Tool |
+|---|---|---|
+| **Automated scan** | WCAG rules that can be read from the page: names, labels, contrast, structure, language, reflow | `scan.mjs` (axe) |
+| **Scripted** | Using the site the way a keyboard, zoom or motion-sensitive visitor does: Tab through everything, look for traps and invisible focus, zoom to 200%/400%, widen text spacing, watch for motion after 5 seconds, check video captions, submit forms empty (network writes blocked), preview what a screen reader announces | `interact.mjs` (Playwright) |
+| **By a person** | Judgment: does the Tab order and heading outline make sense, does alt text describe the image, are error messages and captions accurate, does the main task work with a real screen reader | `references/manual-checks.md` |
+
+Say this before the first result so nobody expects a robot to certify a site. The report labels every row with how it was checked.
 
 ## The rule that makes this trustworthy
 
@@ -53,19 +63,31 @@ Options worth knowing:
 
 Exit code 0 means no violations, 1 means violations found, 2 means the scan itself failed. Output: `results/summary.md` (readable) and `results/results.json` (everything).
 
+Then run the scripted checks on the key pages (home, the main form page, one content page), at laptop width and again at phone width if the site has a different phone layout:
+
+```bash
+node interact.mjs --url https://example.com --url https://example.com/contact --out ./interact
+node interact.mjs --url https://example.com --width 390 --out ./interact-phone
+```
+
+It blocks every request except plain reads (GET, HEAD, OPTIONS), so submitting forms empty won't send them, even on a live site. It can't block WebSocket messages or a site that saves data with a GET request (rare), and page views still reach the site's analytics. Output: `interact/interact.md` and `interact.json`. Each check says **pass**, **problem** or **review**; review means a person has to look (for example, focus cycling inside a dialog is right only if the dialog should be open). `--tabs 300` for long pages; `--click` works like in `scan.mjs`.
+
 **Requirements:** Node 20 or newer and permission to download Chromium (about 130 MB, once). If a Playwright Chromium is already on the machine, run `npm install` instead of `npm run setup` and point `PLAYWRIGHT_BROWSERS_PATH` at it. If the environment can't run Node (for example a chat with no code execution), say so and fall back to the free axe DevTools or WAVE browser extensions, which the person runs page by page; then continue with job 2.
 
 **Limits to tell the person:** pages behind a login, password-protected staging sites and builder preview links (Elementor, Framer, Webflow previews need you signed in) can't be scanned by URL. Use a public staging link, or publish and scan right away.
 
 ## Job 2: Evaluate
 
+**Every run ends with the HTML report.** Build it right after the scan, with the hands-on checks marked "not tested", so the person always gets a deliverable even if they stop there. Then offer the hands-on checks and rebuild the report as answers come in. Don't hold the report back waiting for checks.
+
 Read `results/summary.md`, then:
 
 1. **Group by cause, not by count.** One missing label in a site-wide header shows up on every page. Say "the newsletter field in the footer has no label (every page)", not "47 violations".
 2. **Translate each problem into plain words**, who it affects and how to fix it in their builder. "The search button has no name, so a screen reader says 'button' and nothing else. In Elementor Pro: select the button, Advanced > Attributes, add `aria-label|Search`." Check the fix exists in their builder before promising it.
-3. **Walk the person through the hands-on checks** in `references/manual-checks.md`: keyboard only, visible focus, 200% and 400% zoom, a 5-minute screen-reader spot check, reduced motion, video captions, and the form's error messages. Give them one check at a time with exact steps. If they skip a check, record it as "not tested", never as passed.
-4. **Handle "Needs a person to check" items.** These are usually text over images, gradients or shadows. Explain how to check contrast by hand (any contrast checker, 4.5:1 for normal text, 3:1 for large text and icons).
-5. **Build the HTML report.** Write `evaluation.json` and run `scripts/report.mjs`; read `references/report-data.md` first for the format, the no-score and no-pricing rules, and how to share it safely. Scan the finished report too. For an agency this is the client deliverable. If the person wants markdown instead (or HTML isn't possible), use `assets/evaluation-report-template.md`.
+3. **Read `interact.md`** and fold its problems and review items into the issues. Confirm anything surprising before reporting it (re-run, or test that one behavior directly), and check for a fix that already shipped: code you read earlier in the conversation may be out of date. Use evidence the person already has, such as an earlier accessibility report, for "Needs a person to check" items, and say where it came from.
+4. **Build the HTML report.** Write `evaluation.json` and run `scripts/report.mjs`; read `references/report-data.md` first for the format, the no-score and no-pricing rules, and how to share it safely. Scan the finished report too, then hand it over. If the person wants markdown instead (or HTML isn't possible), use `assets/evaluation-report-template.md`.
+5. **Offer the by-a-person checks** in `references/manual-checks.md`: the screen-reader walkthrough, judging Tab order, headings and alt text from the scripted preview, reading error messages and captions, plus anything the scripts marked review. Give one check at a time with exact steps. Record skipped checks as "not tested", never as passed. When they're done (or the person stops), update `evaluation.json` and rebuild the report.
+6. **"Needs a person to check" items** are usually text over images, gradients or shadows. Explain how to check contrast by hand (any contrast checker, 4.5:1 for normal text, 3:1 for large text and icons).
 
 ## Job 3: Statement
 

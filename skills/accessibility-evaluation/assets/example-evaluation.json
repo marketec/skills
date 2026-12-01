@@ -11,36 +11,43 @@
     {
       "name": "Keyboard only",
       "status": "problem",
-      "note": "The empty link and button can be reached but don't say what they do."
+      "note": "The empty link and button can be reached but don't say what they do.",
+      "method": "scripted"
     },
     {
       "name": "Visible focus",
       "status": "pass",
-      "note": "Browser default outline shows on every item."
+      "note": "Browser default outline shows on every item.",
+      "method": "scripted"
     },
     {
       "name": "Zoom to 200% and 400%",
       "status": "problem",
-      "note": "A 900px-wide block forces sideways scrolling."
+      "note": "A 900px-wide block forces sideways scrolling.",
+      "method": "scripted"
     },
     {
       "name": "Screen reader spot check (VoiceOver)",
-      "status": "not-tested"
+      "status": "not-tested",
+      "method": "not-done"
     },
     {
       "name": "Reduced motion",
       "status": "n/a",
-      "note": "No animation on the page."
+      "note": "No animation on the page.",
+      "method": "scripted"
     },
     {
       "name": "Video captions",
       "status": "n/a",
-      "note": "No video."
+      "note": "No video.",
+      "method": "scripted"
     },
     {
       "name": "Form labels and errors",
       "status": "problem",
-      "note": "The text field has no label."
+      "note": "The text field has no label.",
+      "method": "scripted"
     }
   ],
   "issues": [

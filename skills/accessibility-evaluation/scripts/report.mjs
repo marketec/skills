@@ -83,8 +83,11 @@ function assertNoPricing(ev) {
   }
 }
 
+const METHOD = { scan: "Automated scan", scripted: "Scripted", person: "By a person", "not-done": "Not done yet" };
+
 const STATUS = {
   pass: { label: "Pass", cls: "ok" },
+  review: { label: "Needs a person", cls: "muted" },
   problem: { label: "Problem found", cls: "bad" },
   "not-tested": { label: "Not tested", cls: "muted" },
   "n/a": { label: "Doesn't apply", cls: "muted" },
@@ -103,7 +106,6 @@ function build(scan, ev) {
   const issues = ev.issues ?? [];
   const count = (k) => issues.filter((i) => i.priority === k).length;
   const checks = ev.manualChecks ?? [];
-  const tested = checks.filter((c) => c.status === "pass" || c.status === "problem").length;
 
   // Map technical detail from the scan onto each plain-language issue.
   const detailFor = (ruleIds = []) =>
@@ -152,7 +154,7 @@ function build(scan, ev) {
         })
         .join("");
       const r = scan.reflow.find((x) => x.url === u);
-      return `<tr><th scope="row">${esc(u)}</th>${cells}<td>${!r || r.error ? "Couldn't check" : r.pass ? "Pass" : `Fail (${esc(r.scrollWidth)}px wide)`}</td></tr>`;
+      return `<tr><th scope="row" class="url">${esc(u)}</th>${cells}<td>${!r || r.error ? "Couldn't check" : r.pass ? "Pass" : `Fail (${esc(r.scrollWidth)}px wide)`}</td></tr>`;
     })
     .join("");
 
@@ -200,6 +202,7 @@ code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:#efefea;padding:
 .pill{display:inline-block;min-width:1.6em;text-align:center;background:var(--accent);color:#fff;border-radius:999px;font-size:.85rem;padding:0 .5em;vertical-align:middle}
 table{width:100%;border-collapse:collapse;background:#fff;margin:1rem 0;font-size:.95rem}
 th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+@media (min-width:40rem){th,td{overflow-wrap:break-word}.url{overflow-wrap:anywhere}.st,.how{white-space:nowrap}}
 thead th{background:#efefea}
 .st{font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:1.5rem 0 3rem;color:var(--soft);font-size:.9rem}
@@ -225,14 +228,15 @@ ${prose(ev.summary)}
 <li><span class="num">${count("improve")}</span> worth improving</li>
 <li><span class="num">${scan.urls.length}</span> page${scan.urls.length === 1 ? "" : "s"} scanned</li>
 </ul>
-<p class="callout"><strong>What this is:</strong> an automated scan against WCAG 2.2 levels A and AA (which include 2.1), plus ${tested} of ${checks.length} hands-on checks. It is not a full WCAG audit or a certification. Automated tools find roughly a third to half of real accessibility problems, so a clean scan means nothing obvious is broken, not that the site is fully accessible.</p>
+<p class="callout"><strong>What this is:</strong> an automated scan against WCAG 2.2 levels A and AA (which include 2.1), plus ${checks.filter((c) => c.method === "scripted").length} scripted and ${checks.filter((c) => c.method === "person" && c.status !== "not-tested").length} by-hand checks. It is not a full WCAG audit or a certification. Automated tools find roughly a third to half of real accessibility problems, so a clean scan means nothing obvious is broken, not that the site is fully accessible.</p>
 </section>
 
 <section aria-labelledby="checks"><h2 id="checks">What was checked</h2>
-<table class="checks"><caption class="vh">Checks and results</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Notes</th></tr></thead><tbody>
-<tr><th scope="row">Automated scan (axe ${esc(scan.axeVersion)}), phone and laptop widths</th><td class="st ${rulesFailed.size ? "bad" : "ok"}">${rulesFailed.size ? `${rulesFailed.size} rule${rulesFailed.size > 1 ? "s" : ""} failed` : "No problems found"}</td><td>${esc(scan.widths.join("px and "))}px</td></tr>
-<tr><th scope="row">Reflow at 320px (no sideways scrolling)</th><td class="st ${reflowFails ? "bad" : "ok"}">${reflowFails ? `${reflowFails} page${reflowFails > 1 ? "s" : ""} fail` : "Pass"}</td><td>WCAG 1.4.10</td></tr>
-${checks.map((c) => { const st = STATUS[c.status] ?? STATUS["not-tested"]; return `<tr><th scope="row">${esc(c.name)}</th><td class="st ${st.cls}">${st.label}</td><td>${esc(c.note ?? "")}</td></tr>`; }).join("\n")}
+<p>Checks are done three ways: an <strong>automated scan</strong> (axe reads every page against the WCAG rules), <strong>scripted</strong> checks (a browser robot uses the site like a keyboard, zoom or motion-sensitive visitor would), and checks <strong>by a person</strong> (things that need human judgment, like whether a screen reader experience makes sense).</p>
+<table class="checks"><caption class="vh">Checks and results</caption><thead><tr><th scope="col">Check</th><th scope="col">How</th><th scope="col">Result</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">WCAG rules on every page (axe ${esc(scan.axeVersion)}), phone and laptop widths</th><td class="how">Automated scan</td><td class="st ${rulesFailed.size ? "bad" : "ok"}">${rulesFailed.size ? `${rulesFailed.size} rule${rulesFailed.size > 1 ? "s" : ""} failed` : "No problems found"}</td><td>${esc(scan.widths.join("px and "))}px</td></tr>
+<tr><th scope="row">Reflow at 320px (no sideways scrolling)</th><td class="how">Automated scan</td><td class="st ${reflowFails ? "bad" : "ok"}">${reflowFails ? `${reflowFails} page${reflowFails > 1 ? "s" : ""} fail` : "Pass"}</td><td>WCAG 1.4.10</td></tr>
+${checks.map((c) => { const st = STATUS[c.status] ?? STATUS["not-tested"]; return `<tr><th scope="row">${esc(c.name)}</th><td class="how">${esc(METHOD[c.method] ?? "")}</td><td class="st ${st.cls}">${st.label}</td><td>${esc(c.note ?? "")}</td></tr>`; }).join("\n")}
 </tbody></table>
 </section>
 

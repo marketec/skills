@@ -15,6 +15,7 @@ A Claude skill that evaluates a website's accessibility and helps you publish an
 |---|---|
 | `SKILL.md` | Instructions Claude follows |
 | `scripts/scan.mjs` | The scanner. Run it yourself: `cd scripts && npm run setup && node scan.mjs --url https://your-site.com` |
+| `scripts/interact.mjs` | Scripted keyboard, focus, zoom, motion, media, form and screen-reader-preview checks |
 | `scripts/report.mjs` | Builds the HTML report from the scan plus an `evaluation.json` (example in `assets/`) |
 | `references/` | Honest wording, hands-on checks, and build steps per site builder |
 | `assets/` | Statement and report templates, Next.js page/form/API route, Playwright test, GitHub Actions workflow |

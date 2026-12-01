@@ -39,9 +39,21 @@ Copy `skills/accessibility-evaluation/` into `~/.claude/skills/` (all your proje
 
 - **Node.js 20 or newer** on the machine that runs the scan (Claude Code on your computer, or Claude's own sandbox).
 - **A public URL.** Staging sites behind a password and builder preview links that need a login can't be scanned.
-- About **20 minutes** of your time for the hands-on checks (keyboard, zoom, a screen-reader spot check). Skip them and the report says "not tested", never "passed".
+- About **20 minutes** of your time for the by-a-person checks (mainly a screen-reader walkthrough and reading what the scripts flagged). Skip them and the report says "not tested", never "passed".
 
 The scanner installs its packages in a temporary folder, not in your project.
+
+## What to expect
+
+An accessibility evaluation is three kinds of checks. The skill does the first two on its own and walks you through the third:
+
+| How | What it covers |
+|---|---|
+| **Automated scan** (axe) | WCAG rules a program can read from the page: missing labels and alt text, contrast, headings, page language, sideways scrolling at 320px |
+| **Scripted** (Playwright) | A browser robot uses the site like a keyboard, zoom or motion-sensitive visitor: Tabs through everything, finds traps and invisible focus, zooms to 200% and 400%, watches for motion after 5 seconds, checks for captions, submits forms empty (with sending blocked), and previews what a screen reader announces |
+| **By a person** (you, about 20 minutes) | Judgment: does the Tab order make sense, does alt text describe the image, are errors and captions accurate, does the main task work with a real screen reader |
+
+The report labels every row with how it was checked, and anything not done says "not tested", never "passed". Together the first two catch a lot more than a scan alone, but no tool can tell you a site is fully accessible. Only the third, and real users, get you closer.
 
 ## The client report
 

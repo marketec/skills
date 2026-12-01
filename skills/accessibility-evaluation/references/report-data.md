@@ -20,7 +20,7 @@ A worked example is in `assets/example-evaluation.json`.
 | `preparedFor`, `preparedBy`, `contact` | no | Client, agency or person, and how to reach them |
 | `brandColor` | no | Hex color for the header. If white text on it is under 4.5:1, the report uses dark blue instead and notes why |
 | `summary` | yes | 2 or 3 plain sentences: the overall picture, the most important fix, the good news. Blank line between paragraphs |
-| `manualChecks` | yes | `[{ "name", "status", "note" }]`. `status` is `pass`, `problem`, `not-tested` or `n/a`. Every check from `manual-checks.md`, including the ones skipped |
+| `manualChecks` | yes | `[{ "name", "method", "status", "note" }]`. `method` is `scripted` (from `interact.mjs`), `person` (done by hand) or `not-done`. `status` is `pass`, `problem`, `review` (a script found something a person must judge), `not-tested` or `n/a`. List every check, including the ones not done, so the client sees what was and wasn't covered. The axe scan and 320px reflow rows are added automatically |
 | `issues` | yes | One per **cause**, not per rule hit (see below) |
 | `notTested` | no | Pages behind logins, third-party widgets, PDFs, checks skipped |
 | `nextSteps` | no | Short ordered list |

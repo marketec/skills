@@ -1,5 +1,7 @@
 # Hands-on checks (what a robot can't do)
 
+`scripts/interact.mjs` now does the mechanical part of checks 1, 2, 3, 5, 6 and 7 (Tab walk, focus styles, zoom and text spacing, motion after 5 seconds, caption tracks, empty-form submit) and previews check 4. Use this list for what's left: anything the script marked **review**, and the judgment calls a script can't make (does the order make sense, is the alt text good, do the errors and captions say the right thing, does the main task work with a real screen reader).
+
 Give the person one check at a time, with the exact steps, and wait for their answer before the next. Record each as **pass**, **problem found** (with what happened), or **not tested**. Never mark a skipped check as passed.
 
 Do these on the home page, the main form (contact, booking or signup) and one content page. About 20 minutes total.
