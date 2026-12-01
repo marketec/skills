@@ -1,0 +1,134 @@
+{
+  "siteName": "Valley Family Dental",
+  "siteUrl": "https://valleyfamilydental.example",
+  "date": "2026-12-01",
+  "preparedFor": "Dr. Rivera, Valley Family Dental",
+  "preparedBy": "Northridge Web Studio",
+  "contact": "hello@northridgeweb.example",
+  "brandColor": "#0f766e",
+  "summary": "The home page has five problems that stop some people from using it, mostly missing labels and descriptions that screen readers depend on. All of them are settings in Elementor and WordPress, not a rebuild.\n\nThe good news: the page structure is simple, so once these are fixed it should be in solid shape.",
+  "manualChecks": [
+    {
+      "name": "Keyboard only",
+      "status": "problem",
+      "note": "The empty link and button can be reached but don't say what they do."
+    },
+    {
+      "name": "Visible focus",
+      "status": "pass",
+      "note": "Browser default outline shows on every item."
+    },
+    {
+      "name": "Zoom to 200% and 400%",
+      "status": "problem",
+      "note": "A 900px-wide block forces sideways scrolling."
+    },
+    {
+      "name": "Screen reader spot check (VoiceOver)",
+      "status": "not-tested"
+    },
+    {
+      "name": "Reduced motion",
+      "status": "n/a",
+      "note": "No animation on the page."
+    },
+    {
+      "name": "Video captions",
+      "status": "n/a",
+      "note": "No video."
+    },
+    {
+      "name": "Form labels and errors",
+      "status": "problem",
+      "note": "The text field has no label."
+    }
+  ],
+  "issues": [
+    {
+      "priority": "fix-first",
+      "title": "The appointment field has no label",
+      "whoAffected": "Screen-reader and voice-control users",
+      "where": "Home page",
+      "wcag": "4.1.2, 1.3.1 (level A)",
+      "effort": "Quick fix",
+      "ruleIds": [
+        "label"
+      ],
+      "explanation": "A screen reader announces this as \"edit text, blank\". Nobody using one can tell what to type.",
+      "fix": "In Elementor Pro's Form widget, open the field and turn **Label** on. Placeholder text alone isn't a label."
+    },
+    {
+      "priority": "fix-first",
+      "title": "The photo has no description",
+      "whoAffected": "Blind and low-vision visitors",
+      "where": "Home page",
+      "wcag": "1.1.1 (level A)",
+      "effort": "Quick fix",
+      "ruleIds": [
+        "image-alt"
+      ],
+      "explanation": "Screen readers read the file name instead, or skip it.",
+      "fix": "Media > Library, select the image, fill in `Alternative Text` with what the photo shows."
+    },
+    {
+      "priority": "fix-first",
+      "title": "A button and a link don't say what they do",
+      "whoAffected": "Screen-reader and keyboard users",
+      "where": "Home page",
+      "wcag": "4.1.2, 2.4.4 (level A)",
+      "effort": "Quick fix",
+      "ruleIds": [
+        "button-name",
+        "link-name"
+      ],
+      "explanation": "They are announced as just \"button\" and \"link\".",
+      "fix": "Give each visible text, or in Elementor Pro add `aria-label|Book an appointment` under Advanced > Attributes."
+    },
+    {
+      "priority": "fix-next",
+      "title": "Gray text is too light to read",
+      "whoAffected": "Low-vision visitors, anyone on a phone outdoors",
+      "where": "Home page intro",
+      "wcag": "1.4.3 (level AA)",
+      "effort": "Quick fix",
+      "ruleIds": [
+        "color-contrast"
+      ],
+      "explanation": "Light gray on white measures 2.3:1. Normal text needs at least 4.5:1.",
+      "fix": "Darken the text to #595959 or darker in the Text Editor widget's style tab."
+    },
+    {
+      "priority": "fix-next",
+      "title": "The page scrolls sideways on phones and at high zoom",
+      "whoAffected": "Phone users, people who zoom in",
+      "where": "Home page",
+      "wcag": "1.4.10 (level AA)",
+      "effort": "Moderate",
+      "explanation": "One block is fixed at 900px wide.",
+      "fix": "Set its width to 100% with a max width, at the mobile breakpoint."
+    },
+    {
+      "priority": "improve",
+      "title": "Page language isn't set",
+      "where": "Every page",
+      "wcag": "3.1.1 (level A)",
+      "effort": "Quick fix",
+      "ruleIds": [
+        "html-has-lang"
+      ],
+      "explanation": "Screen readers may use the wrong accent and pronunciation.",
+      "fix": "Settings > General > Site Language: English (United States)."
+    }
+  ],
+  "notTested": [
+    "Screen reader walkthrough of booking start to finish",
+    "Pages behind the patient login",
+    "The third-party booking widget"
+  ],
+  "nextSteps": [
+    "Fix the three fix-first items and re-scan the home page",
+    "Publish an accessibility statement with a report form",
+    "Do the screen-reader walkthrough of booking",
+    "Re-check every quarter and after redesigns"
+  ]
+}

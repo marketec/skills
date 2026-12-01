@@ -8,7 +8,7 @@ MIT licensed. Use them, change them, use them for client work.
 
 | Skill | What it does |
 |---|---|
-| [accessibility-evaluation](skills/accessibility-evaluation/) | Scans any website against WCAG 2.2 AA with axe, walks you through the checks a robot can't do, writes an honest accessibility statement, and builds the statement page and "report a problem" form for Next.js, WordPress, Elementor, Framer, Webflow, Squarespace, Wix or Shopify. Code projects also get a test that blocks a release when a page fails. |
+| [accessibility-evaluation](skills/accessibility-evaluation/) | Scans any website against WCAG 2.2 AA with axe, walks you through the checks a robot can't do, produces a client-ready HTML evaluation report, writes an honest accessibility statement, and builds the statement page and "report a problem" form for Next.js, WordPress, Elementor, Framer, Webflow, Squarespace, Wix or Shopify. Code projects also get a test that blocks a release when a page fails. |
 
 More coming.
 
@@ -42,6 +42,12 @@ Copy `skills/accessibility-evaluation/` into `~/.claude/skills/` (all your proje
 - About **20 minutes** of your time for the hands-on checks (keyboard, zoom, a screen-reader spot check). Skip them and the report says "not tested", never "passed".
 
 The scanner installs its packages in a temporary folder, not in your project.
+
+## The client report
+
+Every evaluation ends with a single HTML file you can email, print to PDF or host: a plain-language summary, what was checked, each problem with who it affects and how to fix it in your builder, technical details for developers, what wasn't covered, and next steps. It's an evaluation, not a quote: it never includes pricing. The report passes its own accessibility scan.
+
+Agencies: run it on a prospect's existing site before you scope the work, then write your own proposal from its fix-first list. "Here's what we found and what we'd fix" is a better pitch than "we build accessible sites". If you host a report, use an unlisted or password-protected link: a public list of a client's accessibility failures helps the wrong people.
 
 ## What it will and won't say
 

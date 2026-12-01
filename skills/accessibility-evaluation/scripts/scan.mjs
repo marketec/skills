@@ -116,7 +116,7 @@ async function scanOne(browser, url, width, opts) {
       needsReview: r.incomplete.map((i) => ({ rule: i.id, help: i.help, criteria: successCriteria(i.tags), count: i.nodes.length })),
     };
   } catch (err) {
-    return { url, width, error: err instanceof Error ? err.message : String(err) };
+    return { url, width, error: cleanError(err) };
   } finally {
     await context.close();
   }
@@ -130,10 +130,16 @@ async function reflowOne(browser, url, opts) {
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     return { url, scrollWidth, pass: scrollWidth <= REFLOW_WIDTH + 1 };
   } catch (err) {
-    return { url, error: err instanceof Error ? err.message : String(err) };
+    return { url, error: cleanError(err) };
   } finally {
     await context.close();
   }
+}
+
+/** First line of the error, without terminal color codes. */
+function cleanError(err) {
+  const msg = err instanceof Error ? err.message : String(err);
+  return msg.replace(/\u001b\[[0-9;]*m/g, "").split("\n")[0];
 }
 
 const IMPACT_ORDER = { critical: 0, serious: 1, moderate: 2, minor: 3, unknown: 4 };

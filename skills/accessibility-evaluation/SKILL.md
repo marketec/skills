@@ -9,7 +9,7 @@ license: MIT
 This skill does four jobs. Most people want all four, in this order, but each one stands alone:
 
 1. **Scan**: run axe on the live or staging site at phone and desktop widths, plus a 320px reflow check.
-2. **Evaluate**: walk the person through the checks a robot can't do, and write up what was found.
+2. **Evaluate**: walk the person through the checks a robot can't do, and turn everything into a shareable HTML evaluation report.
 3. **Statement**: write an honest accessibility statement from those findings.
 4. **Build**: put the statement page and a "report a problem" form on the site, in whatever builder it uses. For code projects, add the scan as a test that blocks a release.
 
@@ -26,6 +26,7 @@ So, in everything this skill produces:
 - Always include a known-limitations section. If the scan found nothing, the limitations are the tests nobody has done yet (screen reader, real users).
 - Say out loud that automated tools find roughly a third to half of real problems.
 - Recommend against accessibility overlay widgets (toolbars that claim to fix a site with one script). They don't fix the underlying code and many screen-reader users find them harder to use.
+- Never put pricing, rates, hours or cost estimates in anything this skill produces. It's an evaluation, not a quote; agencies price the work in their own proposals.
 - Add one line, once, that this isn't legal advice when the person asks about laws or lawsuits.
 
 Read `references/language-and-honesty.md` before writing a statement or a client-facing report.
@@ -64,7 +65,7 @@ Read `results/summary.md`, then:
 2. **Translate each problem into plain words**, who it affects and how to fix it in their builder. "The search button has no name, so a screen reader says 'button' and nothing else. In Elementor Pro: select the button, Advanced > Attributes, add `aria-label|Search`." Check the fix exists in their builder before promising it.
 3. **Walk the person through the hands-on checks** in `references/manual-checks.md`: keyboard only, visible focus, 200% and 400% zoom, a 5-minute screen-reader spot check, reduced motion, video captions, and the form's error messages. Give them one check at a time with exact steps. If they skip a check, record it as "not tested", never as passed.
 4. **Handle "Needs a person to check" items.** These are usually text over images, gradients or shadows. Explain how to check contrast by hand (any contrast checker, 4.5:1 for normal text, 3:1 for large text and icons).
-5. **Write the evaluation report** with `assets/evaluation-report-template.md`. For an agency, this is the client deliverable, so keep it in plain language with a short summary on top.
+5. **Build the HTML report.** Write `evaluation.json` and run `scripts/report.mjs`; read `references/report-data.md` first for the format, the no-score and no-pricing rules, and how to share it safely. Scan the finished report too. For an agency this is the client deliverable. If the person wants markdown instead (or HTML isn't possible), use `assets/evaluation-report-template.md`.
 
 ## Job 3: Statement
 
@@ -105,4 +106,4 @@ After building, **scan the new statement page** (if you only wrote the steps, gi
 
 ## Finishing
 
-End with: what was scanned and when, what was found and fixed, what still falls short, and the next human check to do. Offer to save the evaluation report and statement as files. Suggest re-running the scan after any redesign, new template, or plugin update, and at least every quarter.
+End with: what was scanned and when, what was found and fixed, what still falls short, and the next human check to do. Hand over the HTML report and the statement as files. Suggest re-running the scan after any redesign, new template, or plugin update, and at least every quarter.

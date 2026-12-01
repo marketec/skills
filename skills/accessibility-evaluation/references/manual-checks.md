@@ -44,7 +44,9 @@ Check:
 
 ## 5. Less motion (1 min) · WCAG 2.2.2, 2.3.3
 
-Turn on reduce motion (Mac: System Settings > Accessibility > Display > Reduce motion; iPhone: Accessibility > Motion; Windows: Settings > Accessibility > Visual effects > Animation effects off). Reload. Auto-playing carousels, parallax and big animations should stop or tone down. Anything that moves for more than 5 seconds needs a pause button either way.
+Turn on reduce motion (Mac: System Settings > Accessibility > Display > Reduce motion; iPhone: Accessibility > Motion; Windows: Settings > Accessibility > Visual effects > Animation effects off). Reload. Auto-playing carousels, parallax and big animations should stop or tone down.
+
+Then turn reduce motion **off** again and look for anything that moves, scrolls or blinks on its own for more than 5 seconds: tickers, marquees, looping GSAP or CSS animations, background video, animated particles. Each one needs a visible way to pause or stop it on the page (WCAG 2.2.2, level A). Respecting the device's reduce-motion setting is good but doesn't count on its own, because most people who get motion-sick never turn that setting on. **The scanner can't see this**: axe only flags the old `<marquee>` and `<blink>` tags, so a clean scan says nothing about JavaScript animation. A warning popup ("this page contains motion") doesn't fix it either; the pause control does.
 
 ## 6. Video and audio (2 min) · WCAG 1.2.2, 1.2.5
 
