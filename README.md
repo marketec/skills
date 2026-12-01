@@ -1,8 +1,10 @@
-# Mark Sarria's skills
+# Claude skills for websites you'd put your name on
 
-Free skills for Claude from the [Builder Lab](https://marksarria.com) workshops in the San Fernando Valley. Each one turns a workflow I use on real sites into something you can run with one command.
+Free skills from the [Builder Lab](https://marksarria.com) workshops. Each one takes a job most site builders skip or pay for, and lets Claude do it with you.
 
-MIT licensed. Use them, change them, use them for client work.
+**First up: find out if your website works for everyone.** Scan any site for accessibility problems, get a plain-language report you can hand a client, and publish an honest accessibility statement.
+
+By [Mark Sarria](https://marksarria.com), San Fernando Valley. MIT licensed: use them, change them, use them for client work.
 
 ## Skills
 
