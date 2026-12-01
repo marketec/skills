@@ -1,0 +1,4 @@
+node_modules/
+a11y-results/
+*.zip
+.DS_Store

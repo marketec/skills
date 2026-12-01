@@ -1,0 +1,17 @@
+{
+  "name": "accessibility-evaluation-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated WCAG 2.2 A/AA scan of any URL with axe-core and Playwright.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "scan": "node scan.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.1"
+  }
+}

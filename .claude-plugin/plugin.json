@@ -1,0 +1,11 @@
+{
+  "name": "marksarria-skills",
+  "displayName": "Mark Sarria's skills",
+  "description": "Skills from Mark Sarria's Builder Lab workshops: practical AI workflows for people who build and run websites.",
+  "version": "1.0.0",
+  "author": { "name": "Mark Sarria", "url": "https://marksarria.com" },
+  "homepage": "https://marksarria.com",
+  "repository": "https://github.com/marketec/skills",
+  "license": "MIT",
+  "keywords": ["accessibility", "wcag", "a11y", "axe", "websites", "wordpress", "elementor", "nextjs"]
+}

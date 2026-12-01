@@ -1,0 +1,14 @@
+{
+  "name": "marksarria",
+  "owner": { "name": "Mark Sarria", "url": "https://marksarria.com" },
+  "description": "Free, MIT-licensed skills from Mark Sarria's Builder Lab workshops.",
+  "plugins": [
+    {
+      "name": "marksarria-skills",
+      "source": "./",
+      "description": "Accessibility evaluation, honest accessibility statements and report forms for any website, plus more skills as they ship.",
+      "category": "web",
+      "tags": ["accessibility", "wcag", "websites"]
+    }
+  ]
+}
