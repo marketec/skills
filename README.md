@@ -17,6 +17,18 @@ More coming.
 
 ## Install
 
+### Ask your AI to help (recommended for beginners)
+
+You do not need to know where skill folders live. Open the skill you want from the table above, copy its GitHub page URL, and send this message to your AI assistant:
+
+```text
+Please review and install this skill: [paste link here]
+
+Include the full SKILL.md and supporting files. If you cannot install it directly, walk me through the simplest upload or installation method for my AI platform and help me confirm it is installed.
+```
+
+Not every assistant or account supports direct installation. The skill's own README and the options below explain the manual route.
+
 ### Claude Code
 
 ```
