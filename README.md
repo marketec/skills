@@ -1,6 +1,6 @@
-# Claude skills for websites you'd put your name on
+# Claude skills for websites and small businesses
 
-Free skills from the [Builder Lab](https://marksarria.com) workshops. Each one takes a job most site builders skip or pay for, and lets Claude do it with you.
+Free skills from the [Builder Lab](https://marksarria.com) workshops. Each one takes a job builders or business owners skip or pay for, and lets Claude do it with you.
 
 **First up: find out if your website works for everyone.** Scan any site for accessibility problems, get a plain-language report you can hand a client, and publish an honest accessibility statement.
 
@@ -11,6 +11,7 @@ By [Mark Sarria](https://marksarria.com), San Fernando Valley. MIT licensed: use
 | Skill | What it does |
 |---|---|
 | [accessibility-evaluation](skills/accessibility-evaluation/) | Scans any website against WCAG 2.2 AA with axe, walks you through the checks a robot can't do, produces a client-ready HTML evaluation report, writes an honest accessibility statement, and builds the statement page and "report a problem" form for Next.js, WordPress, Elementor, Framer, Webflow, Squarespace, Wix or Shopify. Code projects also get a test that blocks a release when a page fails. |
+| [cold-outreach-strategist](skills/cold-outreach-strategist/) | Interviews you about the buyer and offer, develops a messaging strategy, writes permission-first emails and follow-ups, and diagnoses underperforming outreach without inventing results. |
 
 More coming.
 
@@ -23,19 +24,23 @@ More coming.
 /plugin install marksarria-skills@marksarria
 ```
 
-Then ask for it in plain words ("check my site's accessibility") or call it directly with `/accessibility-evaluation`.
+Then ask for a skill in plain words ("check my site's accessibility" or "help me plan a cold email sequence") or call it directly with `/accessibility-evaluation` or `/cold-outreach-strategist`.
 
 To update later: `/plugin marketplace update marksarria`.
 
 ### Claude desktop app or claude.ai
 
+For the accessibility skill:
+
 1. Download `accessibility-evaluation.zip` from the [latest release](https://github.com/marketec/skills/releases/latest).
 2. In Claude, open **Settings**, find **Skills**, and upload the zip.
 3. Turn on code execution if Claude asks, so the scanner can run.
 
+For the outreach skill, package its folder as a ZIP and upload it as a skill; no code execution is required by its workflow.
+
 ### By hand
 
-Copy `skills/accessibility-evaluation/` into `~/.claude/skills/` (all your projects) or `.claude/skills/` inside one project.
+Copy the desired skill folder (`skills/accessibility-evaluation/` or `skills/cold-outreach-strategist/`) into `~/.claude/skills/` (all your projects) or `.claude/skills/` inside one project.
 
 ## What the accessibility skill needs
 
